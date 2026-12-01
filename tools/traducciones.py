@@ -188,7 +188,8 @@ T = {
 'Hola {n}, te escribo por mi cita del {f} en GlamGo.': ('Hi {n}, I\'m writing about my GlamGo appointment on {f}.', 'Hallo {n}, ich schreibe wegen meines GlamGo-Termins am {f}.'),
 'Para reservar usa el botón Reservar: así tu hora queda guardada.': ('To book, use the Book button so your time is saved.', 'Zum Buchen nutze den Button Buchen, damit dein Termin gespeichert ist.'),
 # Reseñas
-'Nueva en GlamGo': ('New on GlamGo', 'Neu bei GlamGo'),
+'Sin reseñas aún': ('No reviews yet', 'Noch keine Bewertungen'),
+'1 reseña': ('1 review', '1 Bewertung'),
 '{n} reseñas': ('{n} reviews', '{n} Bewertungen'),
 'Cita verificada': ('Verified booking', 'Verifizierter Termin'),
 'Respuesta de {n}:': ('Reply from {n}:', 'Antwort von {n}:'),

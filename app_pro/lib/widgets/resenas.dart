@@ -28,7 +28,7 @@ class Estrellas extends StatelessWidget {
   }
 }
 
-/// "★ 4,9 (23)" o, si aún no tiene reseñas, "Nueva en GlamGo".
+/// "★ 4,9 (23)" o, si aún no tiene reseñas, "Sin reseñas aún".
 class InsigniaNota extends StatelessWidget {
   const InsigniaNota({super.key, required this.valoracion});
 
@@ -44,7 +44,7 @@ class InsigniaNota extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: NailsyColors.borde),
         ),
-        child: Text(tr('Nueva en GlamGo'),
+        child: Text(tr('Sin reseñas aún'),
             style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: NailsyColors.textoSecundario)),
       );
     }
@@ -66,6 +66,41 @@ class InsigniaNota extends StatelessWidget {
               style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: NailsyColors.textoSecundario)),
         ],
       ),
+    );
+  }
+}
+
+/// Para la derecha de la tarjeta del buscador: ★★★★★ 4,9 y debajo "23 reseñas";
+/// sin reseñas, estrellas vacías y "Sin reseñas aún".
+class NotaTarjeta extends StatelessWidget {
+  const NotaTarjeta({super.key, required this.valoracion});
+
+  final Valoracion valoracion;
+
+  @override
+  Widget build(BuildContext context) {
+    final v = valoracion;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Estrellas(valor: v.hay ? v.nota!.round() : 0, tamano: 15),
+            if (v.hay) ...[
+              const SizedBox(width: 5),
+              Text(textoNota(v.nota!),
+                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: NailsyColors.oro)),
+            ],
+          ],
+        ),
+        const SizedBox(height: 4),
+        Text(
+          !v.hay ? tr('Sin reseñas aún') : (v.total == 1 ? tr('1 reseña') : tr('{n} reseñas', {'n': v.total})),
+          style: const TextStyle(fontSize: 12, color: NailsyColors.textoSecundario),
+        ),
+      ],
     );
   }
 }

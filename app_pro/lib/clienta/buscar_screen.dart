@@ -497,18 +497,10 @@ class _BloqueManicurista extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Row(
-                                  children: [
-                                    Flexible(
-                                      child: Text(m.nombre,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
-                                    ),
-                                    const SizedBox(width: 8),
-                                    InsigniaNota(valoracion: m.valoracion),
-                                  ],
-                                ),
+                                Text(m.nombre,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
                                 if (m.ciudad != null) ...[
                                   const SizedBox(height: 6),
                                   Row(
@@ -527,6 +519,9 @@ class _BloqueManicurista extends StatelessWidget {
                               ],
                             ),
                           ),
+                          const SizedBox(width: 10),
+                          // Valoración a la derecha: estrellas y nota, o "Sin reseñas aún".
+                          NotaTarjeta(valoracion: m.valoracion),
                         ],
                       ),
                       if (m.especialidades.isNotEmpty) ...[
