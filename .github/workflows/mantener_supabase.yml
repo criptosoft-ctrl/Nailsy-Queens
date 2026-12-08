@@ -1,29 +1,36 @@
 # Mantiene despierta la base de datos de Supabase (plan gratuito):
-# Supabase pausa los proyectos sin actividad durante 7 días. Cada día hacemos
-# una búsqueda pública (la misma que hace la app) y así siempre hay actividad.
+# Supabase pausa los proyectos con poca actividad en la base de datos durante 7 días.
+# Cuatro veces al día hacemos una escritura pequeña (latido) y las mismas consultas
+# que hace la app (buscador y perfiles), así siempre hay actividad real.
 name: Mantener Supabase activo
 
 on:
   schedule:
-    - cron: "17 6 * * *"   # todos los días a las 06:17 UTC
-  workflow_dispatch: {}     # también se puede lanzar a mano desde GitHub → Actions
+    - cron: "17 */6 * * *"   # cada 6 horas
+  workflow_dispatch: {}       # también se puede lanzar a mano desde GitHub → Actions
 
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Llamar al buscador de GlamGo
+      - name: Latido y consultas de GlamGo
         env:
           SUPABASE_URL: https://izatwbdzlcmjvmlpieaq.supabase.co  # pública, no es secreta
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
           set -e
-          codigo=$(curl -s -o respuesta.json -w "%{http_code}" \
-            -X POST "$SUPABASE_URL/rest/v1/rpc/buscar_manicuristas" \
-            -H "apikey: $SUPABASE_ANON_KEY" \
-            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
-            -H "Content-Type: application/json" \
-            -d '{"p_sector":"nails"}')
-          echo "Respuesta de Supabase: HTTP $codigo"
-          head -c 300 respuesta.json; echo
-          test "$codigo" = "200"
+          llamar() {
+            codigo=$(curl -s -o respuesta.json -w "%{http_code}" \
+              -X POST "$SUPABASE_URL/rest/v1/rpc/$1" \
+              -H "apikey: $SUPABASE_ANON_KEY" \
+              -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+              -H "Content-Type: application/json" \
+              -d "$2")
+            echo "$1: HTTP $codigo"; head -c 200 respuesta.json; echo
+            test "$codigo" = "200"
+          }
+          llamar latido '{}'
+          for s in nails barberia; do llamar buscar_manicuristas "{\"p_sector\":\"$s\"}"; done
+          for id in $(grep -o '"id":"[^"]*"' respuesta.json | head -3 | cut -d'"' -f4); do
+            llamar perfil_publico "{\"p_id\":\"$id\"}"
+          done
